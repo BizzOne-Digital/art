@@ -11,15 +11,18 @@ export function isPlatinumPlan(planId?: string, planName?: string): boolean {
   return /platinum/i.test(planName ?? "");
 }
 
-/** Header promo code: applied at checkout when the customer leaves the field empty. */
+/**
+ * The discount is only applied when the customer types a valid code at
+ * checkout. An empty field means no discount (client decision, Dec 2026).
+ */
 export function resolveCheckoutDiscountCode(code?: string): string {
-  const trimmed = code?.trim();
-  return trimmed ? trimmed : DISCOUNT_CODE;
+  return code?.trim() ?? "";
 }
 
 export function checkoutUrlForPlan(planId: string, discountCode?: string): string {
-  const code = encodeURIComponent(resolveCheckoutDiscountCode(discountCode));
-  return `/checkout?plan=${encodeURIComponent(planId)}&code=${code}`;
+  const base = `/checkout?plan=${encodeURIComponent(planId)}`;
+  const code = resolveCheckoutDiscountCode(discountCode);
+  return code ? `${base}&code=${encodeURIComponent(code)}` : base;
 }
 
 export function applyPackageDiscount(price: string): string | null {

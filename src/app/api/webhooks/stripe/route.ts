@@ -3,7 +3,7 @@ import { randomUUID } from "crypto";
 import { createOrder, getOrderByStripeSessionId } from "@/lib/data";
 import { sendPurchaseEmails } from "@/lib/mail";
 import { getStripe } from "@/lib/stripe";
-import { DISCOUNT_CODE, PLATINUM_FREE_TEE_LABEL } from "@/lib/promotions";
+import { PLATINUM_FREE_TEE_LABEL } from "@/lib/promotions";
 import type Stripe from "stripe";
 
 export const runtime = "nodejs";
@@ -47,12 +47,12 @@ export async function POST(req: NextRequest) {
 
     const paid = ((session.amount_total ?? 0) / 100).toFixed(2);
     const notes: string[] = [`Paid $${paid} USD via Stripe.`];
-    const discountCode = metadata.discountCode || DISCOUNT_CODE;
+    const discountCode = metadata.discountCode || "";
 
-    if (metadata.discountCode) {
-      notes.push(`Discount code: ${metadata.discountCode}.`);
+    if (discountCode) {
+      notes.push(`Discount code: ${discountCode}.`);
     } else {
-      notes.push(`Discount code: ${DISCOUNT_CODE} (auto-applied).`);
+      notes.push("No discount code used.");
     }
 
     const freeTeeIncluded = metadata.freeTeeIncluded === "true";

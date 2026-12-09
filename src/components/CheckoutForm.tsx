@@ -7,7 +7,7 @@ import {
   CHECKOUT_TAX_LABEL,
   formatUsdFromCents,
 } from "@/lib/checkout";
-import { DISCOUNT_CODE, PLATINUM_FREE_TEE_LABEL } from "@/lib/promotions";
+import { PLATINUM_FREE_TEE_LABEL } from "@/lib/promotions";
 import {
   initializeCheckout,
   setCustomerField,
@@ -96,12 +96,12 @@ export function CheckoutForm({ plan, initialDiscountCode }: CheckoutFormProps) {
           </label>
           <label className="block text-sm">
             <span className="text-[var(--muted)]">
-              Discount code (header promo auto-applied)
+              Discount code (optional)
             </span>
             <input
               value={discountCode}
               onChange={(e) => dispatch(setDiscountCode(e.target.value))}
-              placeholder={DISCOUNT_CODE}
+              placeholder="Enter code"
               className="mt-2 w-full border border-[var(--line)] bg-[#05070c] px-3 py-2.5 uppercase tracking-[0.12em] text-white outline-none focus:border-[var(--neon)]"
             />
           </label>

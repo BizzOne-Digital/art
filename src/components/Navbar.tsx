@@ -19,7 +19,6 @@ import {
 
 const links = [
   { href: "/", label: "Home" },
-  { href: "/packages", label: "Packages" },
   { href: "/programs", label: "Programs" },
   { href: "/about", label: "About" },
   { href: "/shop", label: "Shop" },

@@ -2,9 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHero } from "@/components/PageHero";
 import { Reveal, Stagger, StaggerItem } from "@/components/Reveal";
-import { DiscountCallout } from "@/components/DiscountCallout";
 import { getPage, getPricing } from "@/lib/data";
-import { DISCOUNT_CODE, resolveCheckoutDiscountCode } from "@/lib/promotions";
+import { resolveCheckoutDiscountCode } from "@/lib/promotions";
 
 export const metadata: Metadata = {
   title: "Pricing At Elite Body Fitness Pros",
@@ -22,7 +21,9 @@ export default async function PricingPage({
   const plans = await getPricing();
   const { code } = await searchParams;
   const checkoutCode = resolveCheckoutDiscountCode(code);
-  const codeQuery = `&code=${encodeURIComponent(checkoutCode)}`;
+  const codeQuery = checkoutCode
+    ? `&code=${encodeURIComponent(checkoutCode)}`
+    : "";
 
   return (
     <>
@@ -36,16 +37,11 @@ export default async function PricingPage({
       <section className="section-pad">
         <div className="container-site">
           <Reveal direction="up" className="mb-8 sm:mb-10">
-            <DiscountCallout />
-          </Reveal>
-          <Reveal direction="up" className="mb-8 sm:mb-10">
             <p className="max-w-3xl text-sm text-[var(--muted)] sm:text-base">
               At Elite Body Fitness Pros, pricing is built around coaching
               intensity and support so you can invest with clarity. Purchase
               online with secure Stripe checkout — sales tax (8.75%) is calculated
-              at checkout. Code{" "}
-              <span className="font-bold text-[var(--gold)]">{DISCOUNT_CODE}</span>{" "}
-              (10% off) is applied automatically on the checkout page.
+              at checkout.
             </p>
           </Reveal>
           <Stagger className="grid gap-6 lg:grid-cols-3">
@@ -123,16 +119,6 @@ export default async function PricingPage({
               </StaggerItem>
             ))}
           </Stagger>
-
-          <Reveal
-            direction="up"
-            className="mt-12 text-center text-sm text-[var(--muted)]"
-          >
-            Need a custom Elite Body Fitness Pros package?{" "}
-            <Link href="/contact" className="text-[var(--neon)] underline">
-              Contact us
-            </Link>
-          </Reveal>
         </div>
       </section>
     </>

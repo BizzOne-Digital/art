@@ -13,6 +13,15 @@ import {
 
 const INTRO_PROMO_VIDEO = "/paste_e3c27a16-f1dc-4bc5-8609-4cf50608b7cc.mp4";
 
+/** True once the visitor has entered the site in this browser session. */
+function introAlreadySeen(): boolean {
+  try {
+    return sessionStorage.getItem("ebfp_intro_seen") === "1";
+  } catch {
+    return false;
+  }
+}
+
 export function IntroWrapper({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
   const mounted = useSyncExternalStore(
@@ -22,10 +31,11 @@ export function IntroWrapper({ children }: { children: React.ReactNode }) {
   );
   const pathname = usePathname();
   // Legal pages must be readable immediately, without the intro overlay.
-  const skipIntro =
-    pathname === "/app-privacy-policy" ||
-    pathname === "/app-account-deletion";
-  const [show, setShow] = useState(() => !reduce);
+  // The intro belongs to the home page only. Showing it over interior pages
+  // (direct links, reloads, mobile tab restores) made those pages flash and
+  // then snap back to the intro.
+  const skipIntro = pathname !== "/";
+  const [show, setShow] = useState(() => !reduce && !introAlreadySeen());
   const [leaving, setLeaving] = useState(false);
   const [musicReady, setMusicReadyState] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);

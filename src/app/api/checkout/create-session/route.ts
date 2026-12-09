@@ -103,7 +103,10 @@ export async function POST(req: NextRequest) {
         planName: plan.name,
         customerName: name,
         customerPhone: phone,
-        discountCode: resolvedDiscountCode,
+        // Only the code the customer actually entered; empty means no discount.
+        ...(totals.discountPercent > 0
+          ? { discountCode: resolvedDiscountCode }
+          : {}),
         discountPercent: String(totals.discountPercent),
         freeTeeIncluded: totals.freeTeeIncluded ? "true" : "false",
         taxRate: "8.75",

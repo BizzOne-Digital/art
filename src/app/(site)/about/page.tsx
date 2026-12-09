@@ -44,7 +44,10 @@ export default async function AboutPage() {
       <PageHero
         eyebrow={hero?.subtitle}
         title={hero?.title || "About Elite Body Fitness Pros"}
-        body={hero?.body}
+        body={hero?.body
+          // Remove the leftover placeholder sentence that may still be stored in the CMS.
+          ?.replace(/\s*Full About details can be updated (at )?any ?time\.?/gi, "")
+          .trim()}
         image={heroImage}
       />
 
@@ -113,10 +116,10 @@ export default async function AboutPage() {
                 "We believe real transformation happens with our expert training instructional apps. That's why we combine proven training methods with a culture of self belief, ensuring no one on their fitness journey ever feels like they're doing it alone. Elite Body Fitness Pros is a movement toward becoming your strongest and most self confident."}
             </p>
             <Link
-              href="/contact"
+              href="/pricing"
               className="glow-btn mt-7 w-full sm:mt-8 sm:w-auto"
             >
-              Contact Elite Body Fitness Pros
+              View Pricing
             </Link>
           </Reveal>
         </div>

@@ -23,8 +23,8 @@ export default async function ProgramsPage() {
         title={hero?.title || "Training Programs At Elite Body Fitness Pros"}
         body={hero?.body}
         image={hero?.image}
-        ctaText="Contact Elite Body Fitness Pros"
-        ctaLink="/contact"
+        ctaText="View Pricing"
+        ctaLink="/pricing"
       />
 
       <section className="section-pad">

@@ -5,7 +5,6 @@ import { Footer } from "@/components/Footer";
 import { DisclaimerBar } from "@/components/DisclaimerBar";
 import { SponsoredBar } from "@/components/SponsoredBar";
 import { PlatinumPromoBar } from "@/components/PlatinumPromoBar";
-import { DiscountCodeBar } from "@/components/DiscountCodeBar";
 import { SiteMusic } from "@/components/SiteMusic";
 import { getSettings } from "@/lib/data";
 
@@ -27,7 +26,6 @@ export default async function SiteLayout({
           <SponsoredBar />
           <Navbar />
           <PlatinumPromoBar />
-          <DiscountCodeBar />
           <main className="flex-1">{children}</main>
           <Footer />
           <SiteMusic src={settings.musicUrl} />

@@ -121,7 +121,7 @@ export function ContactForm({
         <input
           name="discountCode"
           className="admin-input uppercase tracking-[0.12em]"
-          placeholder={DISCOUNT_CODE}
+          placeholder="Enter code"
           value={discountCode}
           onChange={(e) => setDiscountCode(e.target.value)}
         />

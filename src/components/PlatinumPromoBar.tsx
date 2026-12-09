@@ -45,11 +45,11 @@ export function PlatinumPromoBar() {
             Free t-shirt
           </span>{" "}
           <span className="text-[var(--white)]">
-            with Platinum — code{" "}
+            with Platinum — enter code{" "}
             <span className="font-bold tracking-[0.1em] text-[var(--gold)]">
               {DISCOUNT_CODE}
             </span>{" "}
-            ({DISCOUNT_PERCENT}% off) applied at checkout
+            at checkout for {DISCOUNT_PERCENT}% off
           </span>
         </p>
 

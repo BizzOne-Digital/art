@@ -18,9 +18,6 @@ export function Footer() {
         <div>
           <h4 className="heading-md text-white">Explore</h4>
           <div className="mt-4 grid gap-2 text-sm text-[var(--muted)]">
-            <Link href="/packages" className="hover:text-[var(--neon)]">
-              Packages
-            </Link>
             <Link href="/programs" className="hover:text-[var(--neon)]">
               Training Programs
             </Link>
@@ -87,6 +84,7 @@ export function Footer() {
       <div className="relative border-t border-[var(--line)] px-3 py-4 text-center text-[9px] uppercase leading-relaxed tracking-[0.14em] text-[var(--muted)] sm:px-4 sm:py-5 sm:text-xs sm:leading-normal sm:tracking-[0.18em]">
         © {new Date().getFullYear()} Elite Body Fitness Pros. All rights
         reserved.
+        <p className="mt-2">Website designed by BizzOne Digital</p>
       </div>
     </footer>
   );

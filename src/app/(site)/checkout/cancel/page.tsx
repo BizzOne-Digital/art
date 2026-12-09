@@ -20,9 +20,6 @@ export default function CheckoutCancelPage() {
           <Link href="/pricing" className="glow-btn">
             Return to pricing
           </Link>
-          <Link href="/contact" className="ghost-btn ml-0 mt-4 sm:ml-4 sm:mt-0">
-            Contact us
-          </Link>
         </div>
       </section>
     </>

@@ -115,8 +115,8 @@ export default async function HomePage() {
         title={hero?.title || "Unleash The Strongest Version of You"}
         body={hero?.body}
         image={HOME_HERO_IMAGE}
-        ctaText={hero?.ctaText || "Explore Packages"}
-        ctaLink={hero?.ctaLink || "/packages"}
+        ctaText="View Pricing"
+        ctaLink="/pricing"
         externalText={settings.heroExternalLabel || "Visit Our Site"}
         externalLink={settings.heroExternalUrl}
       />
@@ -224,8 +224,8 @@ export default async function HomePage() {
               <Link href="/about" className="glow-btn">
                 About Us <ArrowRight size={16} />
               </Link>
-              <Link href="/packages" className="ghost-btn">
-                Explore Packages
+              <Link href="/pricing" className="ghost-btn">
+                View Pricing
               </Link>
             </div>
           </Reveal>
@@ -320,7 +320,7 @@ export default async function HomePage() {
 
           <Reveal direction="up" delay={0.2}>
             <div className="mt-8 sm:mt-10">
-              <Link href="/packages" className="ghost-btn w-full sm:w-auto">
+              <Link href="/pricing" className="ghost-btn w-full sm:w-auto">
                 View All Packages
               </Link>
             </div>
@@ -537,14 +537,8 @@ export default async function HomePage() {
             <p className="mx-auto mt-4 max-w-xl px-1 text-sm text-[var(--muted)] sm:text-base">
               {cta?.body}
             </p>
-            <p className="mx-auto mt-4 max-w-xl text-xs uppercase tracking-[0.16em] text-[var(--neon)] sm:text-sm">
-              Toll-free number coming soon
-            </p>
             <div className="btn-row mx-auto mt-7 max-w-md justify-center sm:mt-8">
-              <Link href={cta?.ctaLink || "/contact"} className="glow-btn">
-                {cta?.ctaText || "Contact Us"}
-              </Link>
-              <Link href="/packages" className="ghost-btn">
+              <Link href="/pricing" className="glow-btn">
                 View Packages
               </Link>
             </div>

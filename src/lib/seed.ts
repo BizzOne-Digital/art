@@ -29,8 +29,8 @@ export const seedData: SiteData = {
           subtitle: "Elite Body Fitness Pros",
           body: "At Elite Body Fitness Pros, we deliver personalized, science-based training that fits your schedule and transforms your results.",
           image: "/hero-gym.jpg",
-          ctaText: "Explore Packages",
-          ctaLink: "/packages",
+          ctaText: "View Pricing",
+          ctaLink: "/pricing",
         },
         {
           id: "home-about",
@@ -72,9 +72,9 @@ export const seedData: SiteData = {
           id: "home-cta",
           key: "cta",
           title: "Ready To Train With Elite Body Fitness Pros?",
-          body: "Contact Elite Body Fitness Pros today and start building the strongest version of you.",
-          ctaText: "Contact Us",
-          ctaLink: "/contact",
+          body: "Choose your package today and start building the strongest version of you.",
+          ctaText: "View Packages",
+          ctaLink: "/pricing",
           image:
             "https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1200&q=80",
         },
@@ -89,7 +89,7 @@ export const seedData: SiteData = {
           key: "hero",
           title: "About Elite Body Fitness Pros",
           subtitle: "Our Story",
-          body: "At Elite Body Fitness Pros, we help clients unleash their strongest selves through personalized, science-based training. Full About details can be updated anytime.",
+          body: "At Elite Body Fitness Pros, we help clients unleash their strongest selves through personalized, science-based training.",
           image:
             "https://images.unsplash.com/photo-1540497077202-7c8a3999166f?w=1600&q=80",
         },
