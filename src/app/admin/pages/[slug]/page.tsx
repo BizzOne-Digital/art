@@ -110,6 +110,7 @@ export default function AdminPageEditor() {
               </label>
               <ImageField
                 label="Section Image"
+                folder="pages"
                 value={section.image || ""}
                 onChange={(url) => updateSection(section.id, { image: url })}
               />

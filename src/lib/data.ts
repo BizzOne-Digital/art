@@ -1,5 +1,8 @@
 import { connectDB } from "./mongodb";
+import { PLACEHOLDER_IMAGE, cleanupReplacedUploads } from "./uploads";
+import { testimonials as defaultTestimonials } from "./testimonials";
 import {
+  TestimonialModel,
   FaqModel,
   GalleryModel,
   OrderModel,
@@ -20,11 +23,18 @@ import type {
   Service,
   SiteData,
   SiteSettings,
+  Testimonial,
   TrainingProgram,
 } from "./types";
 
 function lean<T>(doc: unknown): T {
-  return JSON.parse(JSON.stringify(doc)) as T;
+  // Legacy `/uploads/...` files lived on a disk that no longer exists after deploy:
+  // show a placeholder instead of a broken image.
+  return JSON.parse(JSON.stringify(doc), (key, value) =>
+    key === "image" && typeof value === "string" && value.startsWith("/uploads/")
+      ? PLACEHOLDER_IMAGE
+      : value
+  ) as T;
 }
 
 const defaultSettings: SiteSettings = {
@@ -120,6 +130,9 @@ export async function getPages(): Promise<PageContent[]> {
 
 export async function savePage(page: PageContent): Promise<PageContent> {
   await connectDB();
+  const before = await PageModel.findOne({ slug: page.slug }).lean<{
+    sections?: { image?: string }[];
+  }>();
   const updated = await PageModel.findOneAndUpdate(
     { slug: page.slug },
     {
@@ -130,6 +143,10 @@ export async function savePage(page: PageContent): Promise<PageContent> {
     },
     { upsert: true, new: true }
   ).lean();
+  await cleanupReplacedUploads(
+    (before?.sections ?? []).map((s) => s.image),
+    page.sections.map((s) => s.image)
+  );
   return lean<PageContent>(updated);
 }
 
@@ -196,17 +213,21 @@ export async function createProduct(product: Product): Promise<Product> {
 
 export async function updateProduct(product: Product): Promise<Product> {
   await connectDB();
+  const before = await ProductModel.findOne({ id: product.id }).lean<{ image?: string }>();
   const updated = await ProductModel.findOneAndUpdate(
     { id: product.id },
     { $set: product },
     { new: true }
   ).lean();
+  await cleanupReplacedUploads([before?.image], [product.image]);
   return lean<Product>(updated);
 }
 
 export async function deleteProduct(id: string): Promise<void> {
   await connectDB();
+  const before = await ProductModel.findOne({ id }).lean<{ image?: string }>();
   await ProductModel.deleteOne({ id });
+  await cleanupReplacedUploads([before?.image], []);
 }
 
 const GALLERY_ORDER = [
@@ -245,17 +266,21 @@ export async function createGalleryItem(item: GalleryItem): Promise<GalleryItem>
 
 export async function updateGalleryItem(item: GalleryItem): Promise<GalleryItem> {
   await connectDB();
+  const before = await GalleryModel.findOne({ id: item.id }).lean<{ image?: string }>();
   const updated = await GalleryModel.findOneAndUpdate(
     { id: item.id },
     { $set: item },
     { new: true }
   ).lean();
+  await cleanupReplacedUploads([before?.image], [item.image]);
   return lean<GalleryItem>(updated);
 }
 
 export async function deleteGalleryItem(id: string): Promise<void> {
   await connectDB();
+  const before = await GalleryModel.findOne({ id }).lean<{ image?: string }>();
   await GalleryModel.deleteOne({ id });
+  await cleanupReplacedUploads([before?.image], []);
 }
 
 export async function getFaqs(): Promise<FAQ[]> {
@@ -341,9 +366,57 @@ export async function getPrograms(): Promise<TrainingProgram[]> {
 
 export async function replaceServices(services: Service[]): Promise<Service[]> {
   await connectDB();
+  const before = await ServiceModel.find().lean<{ image?: string }[]>();
   await ServiceModel.deleteMany({});
   if (services.length) await ServiceModel.insertMany(services);
+  await cleanupReplacedUploads(
+    before.map((s) => s.image),
+    services.map((s) => s.image)
+  );
   return getServices();
+}
+
+export async function replacePrograms(
+  programs: TrainingProgram[]
+): Promise<TrainingProgram[]> {
+  await connectDB();
+  const before = await ProgramModel.find().lean<{ image?: string }[]>();
+  await ProgramModel.deleteMany({});
+  if (programs.length) await ProgramModel.insertMany(programs);
+  await cleanupReplacedUploads(
+    before.map((p) => p.image),
+    programs.map((p) => p.image)
+  );
+  return getPrograms();
+}
+
+export async function getTestimonials(): Promise<Testimonial[]> {
+  try {
+    await connectDB();
+    const docs = await TestimonialModel.find().sort({ order: 1 }).lean();
+    if (docs.length) return lean<Testimonial[]>(docs);
+  } catch (err) {
+    console.error("getTestimonials failed, using defaults:", err);
+  }
+  return defaultTestimonials.map((t, i) => ({ ...t, id: `testimonial-${i + 1}`, order: i }));
+}
+
+export async function replaceTestimonials(
+  testimonials: Testimonial[]
+): Promise<Testimonial[]> {
+  await connectDB();
+  const before = await TestimonialModel.find().lean<{ image?: string }[]>();
+  await TestimonialModel.deleteMany({});
+  if (testimonials.length) {
+    await TestimonialModel.insertMany(
+      testimonials.map((t, i) => ({ ...t, order: i }))
+    );
+  }
+  await cleanupReplacedUploads(
+    before.map((t) => t.image),
+    testimonials.map((t) => t.image)
+  );
+  return getTestimonials();
 }
 
 export async function getOrders(): Promise<Order[]> {

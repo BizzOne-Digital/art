@@ -135,6 +135,7 @@ export default function AdminProductsPage() {
             </label>
             <ImageField
               label="Product Image"
+              folder="products"
               value={draft.image}
               onChange={(url) => setDraft({ ...draft, image: url })}
             />

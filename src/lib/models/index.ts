@@ -7,3 +7,6 @@ export { ServiceModel } from "./Service";
 export { ProgramModel } from "./Program";
 export { OrderModel } from "./Order";
 export { SettingsModel } from "./Settings";
+export { StoredUploadModel } from "./StoredUpload";
+export { AdminUserModel } from "./AdminUser";
+export { TestimonialModel } from "./Testimonial";

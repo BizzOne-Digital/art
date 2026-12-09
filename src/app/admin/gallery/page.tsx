@@ -85,6 +85,7 @@ export default function AdminGalleryPage() {
             </label>
             <ImageField
               label="Image"
+              folder="gallery"
               value={draft.image}
               onChange={(url) => setDraft({ ...draft, image: url })}
             />

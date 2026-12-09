@@ -9,6 +9,8 @@ export default async function AdminDashboard() {
     { label: "Pages", value: data.pages.length, href: "/admin/pages" },
     { label: "Products", value: data.products.length, href: "/admin/products" },
     { label: "Gallery", value: data.gallery.length, href: "/admin/gallery" },
+    { label: "Pricing Plans", value: data.pricing.length, href: "/admin/pricing" },
+    { label: "Programs", value: data.programs.length, href: "/admin/programs" },
     { label: "Orders", value: data.orders.length, href: "/admin/orders" },
     { label: "New Orders", value: newOrders, href: "/admin/orders" },
   ];
@@ -42,7 +44,9 @@ export default async function AdminDashboard() {
           Quick Tips
         </h2>
         <ul className="mt-4 space-y-2 text-sm text-[var(--muted)]">
-          <li>▸ Edit each page section title, body, and image under Pages.</li>
+          <li>▸ Edit every page section (title, text, image, button) under Pages &amp; Text.</li>
+          <li>▸ Prices, programs, testimonials, FAQs and site-wide text each have their own menu item.</li>
+          <li>▸ Images you upload are stored in the database, so they stay after every deploy.</li>
           <li>▸ Products always show “Inquire for Price” and send inquiries to Orders.</li>
           <li>▸ Gallery images can be added, edited, or removed anytime.</li>
           <li>▸ Packages, Training Programs, About, and Pricing content can be updated when the client provides finals.</li>

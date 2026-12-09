@@ -8,6 +8,13 @@ import {
   ShoppingBag,
   Images,
   ClipboardList,
+  BadgeDollarSign,
+  Dumbbell,
+  HelpCircle,
+  LayoutGrid,
+  MessageSquareQuote,
+  Settings,
+  UserCog,
   LogOut,
   ExternalLink,
 } from "lucide-react";
@@ -15,10 +22,17 @@ import { Logo } from "@/components/Logo";
 
 const nav = [
   { href: "/admin", label: "Dashboard", icon: LayoutDashboard },
-  { href: "/admin/pages", label: "Pages", icon: FileText },
+  { href: "/admin/pages", label: "Pages & Text", icon: FileText },
+  { href: "/admin/pricing", label: "Pricing", icon: BadgeDollarSign },
+  { href: "/admin/programs", label: "Programs", icon: Dumbbell },
+  { href: "/admin/services", label: "Home Highlights", icon: LayoutGrid },
   { href: "/admin/products", label: "Products", icon: ShoppingBag },
   { href: "/admin/gallery", label: "Gallery", icon: Images },
+  { href: "/admin/testimonials", label: "Testimonials", icon: MessageSquareQuote },
+  { href: "/admin/faqs", label: "FAQs", icon: HelpCircle },
   { href: "/admin/orders", label: "Orders", icon: ClipboardList },
+  { href: "/admin/settings", label: "Site Settings", icon: Settings },
+  { href: "/admin/account", label: "Account", icon: UserCog },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

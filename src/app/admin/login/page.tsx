@@ -18,13 +18,14 @@ export default function AdminLoginPage() {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        username: form.get("username"),
+        email: form.get("email"),
         password: form.get("password"),
       }),
     });
     setLoading(false);
     if (!res.ok) {
-      setError("Invalid username or password");
+      const data = await res.json().catch(() => ({}));
+      setError(data.error || "Invalid email or password");
       return;
     }
     router.push("/admin");
@@ -42,17 +43,18 @@ export default function AdminLoginPage() {
           Admin Login
         </h1>
         <p className="mt-2 text-sm text-[var(--muted)]">
-          Manage pages, products, gallery, FAQs & orders.
+          Manage the whole website: pages, text, images, pricing, products and orders.
         </p>
 
         <label className="mt-8 block">
-          <span className="admin-label">Username</span>
-          <input name="username" required className="admin-input" defaultValue="admin" />
+          <span className="admin-label">Email</span>
+          <input name="email" type="email" required className="admin-input" autoComplete="username" />
         </label>
         <label className="mt-4 block">
           <span className="admin-label">Password</span>
           <input
             name="password"
+            autoComplete="current-password"
             type="password"
             required
             className="admin-input"

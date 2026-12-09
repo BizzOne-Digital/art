@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="750" viewBox="0 0 1200 750" role="img" aria-label="Image coming soon">
+  <rect width="1200" height="750" fill="#0b1220"/>
+  <rect x="40" y="40" width="1120" height="670" fill="none" stroke="#1e2d45" stroke-width="2" stroke-dasharray="14 10"/>
+  <g fill="none" stroke="#00b4ff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" opacity="0.8">
+    <path d="M470 395h260M450 345v100M400 365v60M750 345v100M800 365v60"/>
+  </g>
+  <text x="600" y="520" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" letter-spacing="6" fill="#8fa3bf">ELITE BODY FITNESS PROS</text>
+</svg>

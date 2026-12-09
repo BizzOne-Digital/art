@@ -3,7 +3,7 @@ import Image from "next/image";
 import { PageHero } from "@/components/PageHero";
 import { Stagger, StaggerItem } from "@/components/Reveal";
 import { getPage } from "@/lib/data";
-import { testimonials } from "@/lib/testimonials";
+import { getTestimonials } from "@/lib/data";
 
 export const metadata: Metadata = {
   title: "Elite Body Fitness Pros App Results",
@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 export default async function TestimonialsPage() {
   const page = await getPage("testimonials");
   const hero = page?.sections.find((s) => s.key === "hero");
+  const testimonials = await getTestimonials();
 
   return (
     <>
@@ -32,7 +33,7 @@ export default async function TestimonialsPage() {
           <Stagger className="grid gap-6 md:grid-cols-2">
             {testimonials.map((t, i) => (
               <StaggerItem
-                key={t.name}
+                key={t.id}
                 direction={(["left", "right", "up", "rock"] as const)[i % 4]}
               >
                 <article className="flex h-full flex-col gap-4 border border-[var(--line)] bg-[var(--bg-elevated)] p-4 sm:flex-row sm:gap-5 sm:p-6">

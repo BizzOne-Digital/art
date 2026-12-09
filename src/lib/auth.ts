@@ -2,24 +2,34 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 
 const COOKIE_NAME = "ebfp_admin_token";
-const SECRET = new TextEncoder().encode(
-  process.env.ADMIN_JWT_SECRET || "elite-body-fitness-pros-admin-secret-2026"
-);
 
-export const ADMIN_USER = process.env.ADMIN_USER || "admin";
-export const ADMIN_PASS = process.env.ADMIN_PASS || "elite2026";
+/**
+ * Signing key for admin sessions. In production ADMIN_JWT_SECRET MUST be set
+ * (there is deliberately no built-in default there). It is read lazily so the
+ * build does not need it.
+ */
+function secretKey(): Uint8Array {
+  const secret = process.env.ADMIN_JWT_SECRET;
+  if (secret && secret.length >= 16) return new TextEncoder().encode(secret);
+  if (process.env.NODE_ENV === "production") {
+    throw new Error(
+      "ADMIN_JWT_SECRET is not set (use a random value of at least 16 characters)."
+    );
+  }
+  return new TextEncoder().encode("local-development-only-admin-secret");
+}
 
-export async function createToken(username: string): Promise<string> {
-  return new SignJWT({ username, role: "admin" })
+export async function createToken(email: string): Promise<string> {
+  return new SignJWT({ email, role: "admin" })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime("7d")
-    .sign(SECRET);
+    .sign(secretKey());
 }
 
 export async function verifyToken(token: string) {
   try {
-    const { payload } = await jwtVerify(token, SECRET);
+    const { payload } = await jwtVerify(token, secretKey());
     return payload;
   } catch {
     return null;
@@ -52,4 +62,13 @@ export async function isAuthenticated(): Promise<boolean> {
 
 export async function requireAuth(): Promise<boolean> {
   return isAuthenticated();
+}
+
+/** Email of the logged-in admin, or null. */
+export async function currentAdminEmail(): Promise<string | null> {
+  const jar = await cookies();
+  const token = jar.get(COOKIE_NAME)?.value;
+  if (!token) return null;
+  const payload = await verifyToken(token);
+  return typeof payload?.email === "string" ? payload.email : null;
 }

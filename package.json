@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "seed": "npx tsx scripts/seed-mongo.ts"
+    "seed": "npx tsx scripts/seed-mongo.ts",
+    "seed:admin": "npx tsx scripts/seed-admin.ts"
   },
   "dependencies": {
     "@reduxjs/toolkit": "^2.13.0",

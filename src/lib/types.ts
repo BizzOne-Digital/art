@@ -109,3 +109,12 @@ export type SiteData = {
   orders: Order[];
   settings: SiteSettings;
 };
+
+export type Testimonial = {
+  id: string;
+  name: string;
+  role: string;
+  quote: string;
+  image: string;
+  order?: number;
+};
