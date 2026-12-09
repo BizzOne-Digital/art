@@ -14,7 +14,7 @@ import {
 
 async function seed() {
   console.log("Connecting to MongoDB...");
-  console.log("URI:", MONGODB_URI);
+  console.log("URI:", MONGODB_URI.replace(/\/\/([^:]+):[^@]+@/, "//$1:****@"));
   await connectDB();
 
   console.log("Clearing existing collections...");
@@ -57,7 +57,7 @@ async function seed() {
 
   console.log("Seed complete:", counts);
   console.log("\nOpen MongoDB Compass and connect to:");
-  console.log(MONGODB_URI);
+  console.log(MONGODB_URI.replace(/\/\/([^:]+):[^@]+@/, "//$1:****@"));
   process.exit(0);
 }
 
