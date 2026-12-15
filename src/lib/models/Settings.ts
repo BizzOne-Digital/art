@@ -13,6 +13,8 @@ const SettingsSchema = new Schema(
     heroExternalLabel: { type: String, default: "" },
     musicUrl: { type: String, default: "" },
     videoUrl: { type: String, default: "" },
+    introVideoUrl: { type: String, default: "" },
+    introFactsText: { type: String, default: "" },
   },
   { timestamps: true }
 );

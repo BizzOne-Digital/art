@@ -60,7 +60,7 @@ $env:ADMIN_EMAIL="admin@example.com"; $env:ADMIN_PASSWORD="a-strong-password"; n
 
 ## 5. Images
 
-Uploaded images (PNG, JPEG, WebP, GIF, up to 8 MB) are stored in MongoDB (collection `storeduploads`) and served from
+Uploaded images (PNG, JPEG, WebP, GIF, up to 4 MB) are stored in MongoDB (collection `storeduploads`) and served from
 `/api/uploads/<folder>/<file>`, so they survive redeploys. Nothing is written to the server disk. When an image is
 replaced or removed and the change is saved, the old stored file is deleted if nothing else uses it.
 Older `/uploads/...` links from the previous disk-based version no longer exist and show a placeholder until a new

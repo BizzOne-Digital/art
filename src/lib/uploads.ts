@@ -10,7 +10,7 @@ import {
 } from "./models";
 import { UPLOAD_FOLDERS, type UploadFolder } from "./models/StoredUpload";
 
-export const MAX_UPLOAD_BYTES = 8 * 1024 * 1024;
+export const MAX_UPLOAD_BYTES = 4 * 1024 * 1024;
 export const UPLOAD_URL_PREFIX = "/api/uploads/";
 export const PLACEHOLDER_IMAGE = "/placeholder.svg";
 

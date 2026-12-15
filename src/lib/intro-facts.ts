@@ -4,6 +4,17 @@ export type IntroFitnessFact = {
   body: string;
 };
 
+export function parseIntroFacts(text?: string): IntroFitnessFact[] {
+  const blocks = (text ?? "").split(/\n\s*---\s*\n/).map((b) => b.trim()).filter(Boolean);
+  if (!blocks.length) return introFitnessFacts;
+  return blocks.map((block, i) => {
+    const m = block.match(/^#\s*(.+?)\n+([\s\S]*)$/);
+    return m
+      ? { id: `f${i}`, lead: m[1].trim(), body: m[2].trim() }
+      : { id: `f${i}`, body: block };
+  });
+}
+
 export const introFitnessFacts: IntroFitnessFact[] = [
   {
     id: "law",

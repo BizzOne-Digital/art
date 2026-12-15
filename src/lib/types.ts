@@ -88,6 +88,8 @@ export type SiteSettings = {
   heroExternalLabel?: string;
   musicUrl?: string;
   videoUrl?: string;
+  introVideoUrl?: string;
+  introFactsText?: string;
 };
 
 export type TrainingProgram = {

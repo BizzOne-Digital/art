@@ -6,7 +6,7 @@ import { ImageIcon, Trash2, Upload } from "lucide-react";
 export type UploadFolder = "products" | "gallery" | "pages" | "misc";
 
 const ACCEPT = "image/png,image/jpeg,image/webp,image/gif";
-const MAX_BYTES = 8 * 1024 * 1024;
+const MAX_BYTES = 4 * 1024 * 1024;
 
 type Toast = { kind: "success" | "error"; text: string } | null;
 
@@ -43,7 +43,7 @@ export function ImageField({
       return;
     }
     if (file.size > MAX_BYTES) {
-      setToast({ kind: "error", text: "Image is too large (max 8 MB)." });
+      setToast({ kind: "error", text: "Image is too large (max 4 MB)." });
       return;
     }
     setUploading(true);
@@ -119,7 +119,7 @@ export function ImageField({
             placeholder="…or paste an image URL"
           />
           <p className="text-[11px] text-[var(--muted)]">
-            PNG, JPEG, WebP or GIF, up to 8 MB.
+            PNG, JPEG, WebP or GIF, up to 4 MB.
           </p>
         </div>
       </div>

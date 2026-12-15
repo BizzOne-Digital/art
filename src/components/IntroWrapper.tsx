@@ -4,7 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { SiteBrand } from "@/components/SiteBrand";
-import { introFitnessFacts } from "@/lib/intro-facts";
+import { parseIntroFacts } from "@/lib/intro-facts";
 import {
   isMusicReady,
   playMusicFromGesture,
@@ -13,7 +13,16 @@ import {
 
 const INTRO_PROMO_VIDEO = "/paste_e3c27a16-f1dc-4bc5-8609-4cf50608b7cc.mp4";
 
-export function IntroWrapper({ children }: { children: React.ReactNode }) {
+export function IntroWrapper({
+  children,
+  videoUrl,
+  factsText,
+}: {
+  children: React.ReactNode;
+  videoUrl?: string;
+  factsText?: string;
+}) {
+  const introFitnessFacts = parseIntroFacts(factsText);
   const reduce = useReducedMotion();
   const mounted = useSyncExternalStore(
     () => () => undefined,
@@ -25,8 +34,10 @@ export function IntroWrapper({ children }: { children: React.ReactNode }) {
   // The intro belongs to the home page only. Showing it over interior pages
   // (direct links, reloads, mobile tab restores) made those pages flash and
   // then snap back to the intro.
-  const skipIntro = pathname !== "/";
-  // Every time the site is opened on the home page the intro comes first, then the home page.
+  // The intro only appears when the visit STARTS on the home page. If someone lands on
+  // another page first and later clicks Home, they must not be sent back to the intro.
+  const [startedOnHome] = useState(pathname === "/");
+  const skipIntro = !startedOnHome || pathname !== "/";
   const [show, setShow] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [musicReady, setMusicReadyState] = useState(false);
@@ -152,7 +163,7 @@ export function IntroWrapper({ children }: { children: React.ReactNode }) {
                   playsInline
                   preload="auto"
                 >
-                  <source src={INTRO_PROMO_VIDEO} type="video/mp4" />
+                  <source src={videoUrl?.trim() || INTRO_PROMO_VIDEO} type="video/mp4" />
                 </video>
               </div>
 

@@ -20,7 +20,7 @@ export default async function SiteLayout({
 
   return (
     <StoreProvider>
-      <IntroWrapper>
+      <IntroWrapper videoUrl={settings.introVideoUrl} factsText={settings.introFactsText}>
         <div className="flex min-h-screen flex-col">
           <DisclaimerBar text={settings.disclaimer} />
           <SponsoredBar />

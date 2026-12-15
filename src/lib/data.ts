@@ -51,6 +51,8 @@ const defaultSettings: SiteSettings = {
   musicUrl: "https://open.spotify.com/track/2siqSsVoviIIkwb9D4A9wj",
   videoUrl:
     "https://assets.mixkit.co/videos/preview/mixkit-man-training-in-a-gym-40941-large.mp4",
+  introVideoUrl: "",
+  introFactsText: "",
 };
 
 function mapSettings(doc: Record<string, unknown> | null): SiteSettings {
@@ -70,6 +72,8 @@ function mapSettings(doc: Record<string, unknown> | null): SiteSettings {
     ),
     musicUrl: String(doc.musicUrl || defaultSettings.musicUrl),
     videoUrl: String(doc.videoUrl || defaultSettings.videoUrl),
+    introVideoUrl: String(doc.introVideoUrl || ""),
+    introFactsText: String(doc.introFactsText || ""),
   };
 }
 

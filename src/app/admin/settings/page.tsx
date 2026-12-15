@@ -14,6 +14,8 @@ const fields: { key: keyof SiteSettings; label: string; textarea?: boolean; hint
   { key: "heroExternalUrl", label: "Shop button link (home hero)" },
   { key: "musicUrl", label: "Background music link", hint: "Spotify or audio URL." },
   { key: "videoUrl", label: "Video link" },
+  { key: "introVideoUrl", label: "Intro page video link", hint: "Video file (.mp4) shown on the first intro screen. Leave empty to keep the current video. Large files cannot be uploaded here; send the file to your developer or paste a hosted link." },
+  { key: "introFactsText", label: "Intro page Fitness Facts", textarea: true, hint: "Leave empty to keep the current facts. Separate each fact with a line containing only ---. Start a fact with # to give it a bold heading line." },
 ];
 
 export default function AdminSettingsPage() {
