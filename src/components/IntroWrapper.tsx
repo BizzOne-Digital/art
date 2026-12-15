@@ -13,15 +13,6 @@ import {
 
 const INTRO_PROMO_VIDEO = "/paste_e3c27a16-f1dc-4bc5-8609-4cf50608b7cc.mp4";
 
-/** True once the visitor has entered the site in this browser session. */
-function introAlreadySeen(): boolean {
-  try {
-    return sessionStorage.getItem("ebfp_intro_seen") === "1";
-  } catch {
-    return false;
-  }
-}
-
 export function IntroWrapper({ children }: { children: React.ReactNode }) {
   const reduce = useReducedMotion();
   const mounted = useSyncExternalStore(
@@ -35,7 +26,8 @@ export function IntroWrapper({ children }: { children: React.ReactNode }) {
   // (direct links, reloads, mobile tab restores) made those pages flash and
   // then snap back to the intro.
   const skipIntro = pathname !== "/";
-  const [show, setShow] = useState(() => !reduce && !introAlreadySeen());
+  // Every time the site is opened on the home page the intro comes first, then the home page.
+  const [show, setShow] = useState(true);
   const [leaving, setLeaving] = useState(false);
   const [musicReady, setMusicReadyState] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -112,10 +104,8 @@ export function IntroWrapper({ children }: { children: React.ReactNode }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [mounted, reduce, show, leaving]);
 
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
+  // The overlay is part of the server-rendered HTML on purpose: the visitor sees the
+  // intro from the very first paint instead of the home page flashing first.
   return (
     <>
       {children}
