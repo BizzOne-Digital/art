@@ -11,7 +11,7 @@ import {
   registerMusicReady,
 } from "@/lib/music-events";
 
-const INTRO_PROMO_VIDEO = "/paste_e3c27a16-f1dc-4bc5-8609-4cf50608b7cc.mp4";
+const INTRO_PROMO_VIDEO = "/paste_ee35c0df-c0f2-4088-b474-f12c677778e3.mp4";
 
 export function IntroWrapper({
   children,
