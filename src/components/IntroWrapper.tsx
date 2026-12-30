@@ -42,12 +42,25 @@ export function IntroWrapper({
   const [leaving, setLeaving] = useState(false);
   const [musicReady, setMusicReadyState] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+  const [soundOn, setSoundOn] = useState(false);
 
   function unmuteVideo() {
     const video = videoRef.current;
     if (!video) return;
     video.muted = false;
-    void video.play().catch(() => undefined);
+    void video
+      .play()
+      .then(() => setSoundOn(!video.muted))
+      .catch(() => {
+        video.muted = true;
+        void video.play().catch(() => undefined);
+      });
+  }
+
+  function toggleSound() {
+    const video = videoRef.current;
+    if (!video) return;
+    unmuteVideo();
   }
 
   function handleOverlayClick() {
@@ -61,13 +74,13 @@ export function IntroWrapper({
     if (!mounted || reduce || !show) return;
     const video = videoRef.current;
     if (!video) return;
-    const events = ["pointerdown", "keydown", "touchstart", "wheel"];
+    const events = ["pointerdown", "pointerup", "keydown", "touchstart", "touchend", "click", "wheel"];
     const onGesture = () => {
       unmuteVideo();
       events.forEach((ev) => window.removeEventListener(ev, onGesture));
     };
     video.muted = false;
-    video.play().catch(() => {
+    video.play().then(() => setSoundOn(!video.muted)).catch(() => {
       video.muted = true;
       void video.play().catch(() => undefined);
       events.forEach((ev) => window.addEventListener(ev, onGesture));
@@ -165,6 +178,19 @@ export function IntroWrapper({
                 >
                   <source src={videoUrl?.trim() || INTRO_PROMO_VIDEO} type="video/mp4" />
                 </video>
+                {!soundOn && (
+                <button
+                  type="button"
+                  aria-label="Turn video sound on"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    toggleSound();
+                  }}
+                  className="absolute bottom-2 right-2 rounded-full border border-white/30 bg-black/70 px-3 py-2 text-xs font-semibold uppercase tracking-wider text-white backdrop-blur"
+                >
+                  Tap for sound
+                </button>
+                )}
               </div>
 
               <div
